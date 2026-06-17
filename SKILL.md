@@ -1,15 +1,16 @@
 ---
-name: wechat-read
+name: weidu
 description: |
-  wechat-read——读 mp.weixin.qq.com 公众号文章的稳定姿势。绕开层层叠叠的反爬：Jina/WebFetch/curl 全被拦或返回验证码页。
+  微读（weidu）——读 mp.weixin.qq.com 公众号文章的稳定姿势。绕开层层叠叠的反爬：Jina/WebFetch/curl 全被拦或返回验证码页。
+  名字寓意：「微」=微信，「读」=读得到；两个字直说"让你能读到微信公众号文章"。
   方法论：PowerShell HttpWebRequest 拉原始 UTF-8 字节（避开 Invoke-WebRequest 的 UTF-8→GBK 编码污染）+ Python 双容器兜底（js_content 旧版 + content_noencode 新版沉浸式）。
   当用户给出 mp.weixin.qq.com 链接、要读 / 解读 / 摘要 / 提取一手数据时使用。
-  触发词包括但不限于：mp.weixin.qq.com/s/ 链接（任何形式）、读一下这篇微信文章、看下这个公众号、读这个链接、解读这篇文章（链接是公众号时）、提取这个公众号文章的关键信息、摘要一下这篇微信文章。
+  触发词包括但不限于：mp.weixin.qq.com/s/ 链接（任何形式）、读一下这篇微信文章、看下这个公众号、读这个链接、解读这篇文章（链接是公众号时）、提取这个公众号文章的关键信息、摘要一下这篇微信文章、微读看一下、用微读读。
   即使用户只是丢一个公众号链接没说话，也应该触发——丢链接 = 想读。
   不要用于非 mp.weixin.qq.com 域名（用 WebFetch / Jina 就够）；不要用于需要登录态的微信内容（公众号订阅页、付费内容）；不要用于公众号视频号/图文卡片（容器结构不同）。
 ---
 
-# wechat-read | 公众号文章读取工坊
+# 微读 · weidu | 公众号文章读取工坊
 
 > **工坊规矩**
 > 微信反爬不是一面墙，是一堆陷阱。每一层（Jina、WebFetch、Invoke-WebRequest）都会"看起来工作"——返回 200、给你点东西——但内容是错的（验证码页、乱码、空壳）。**只信原始字节 + 自己解码**，别信任何中间层的"它帮你解码好了"。
