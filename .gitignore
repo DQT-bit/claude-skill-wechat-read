@@ -1,0 +1,12 @@
+*.tmp
+*.html
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+
+# skill 跑出来的临时产物
+wx_raw*.html
+wx_article*.txt
